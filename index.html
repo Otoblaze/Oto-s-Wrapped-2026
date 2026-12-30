@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oto's Wrapped 2026</title>
+<meta name="claude:search" content="A year-in-review website for thanking friends. Pick a name to open that person's story cards with a message and memories, and play background music. Bold colorful cards, similar in spirit to a year wrapped recap.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#190f2e;--ink:#fff7ea;--coral:#ff6b4a;--lime:#d6f74c;--pink:#ff9ed2;--sky:#63d2ff;--dark:#190f2e;--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif}
+/* layout: name tabs on top, home grid or one story card below */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1;margin:0;text-wrap:balance}
+button{font:600 15px var(--body);cursor:pointer;border:0;border-radius:99px;padding:11px 18px}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:760px;margin:auto;padding:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header b{font-family:var(--display);font-size:18px}
+#sound{position:fixed;right:14px;bottom:14px;z-index:5;width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--lime);color:var(--dark);box-shadow:0 4px 14px #0006}
+#sound[aria-pressed="false"] .wave{display:none}
+#sound[aria-pressed="true"] .off{display:none}
+body{padding-bottom:64px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:16px 2px}
+nav button{background:#ffffff1a;color:var(--ink);white-space:nowrap}
+nav button[aria-current="page"]{background:var(--ink);color:var(--dark)}
+</style>
+<header><b>Oto's Wrapped 2026</b></header>
+<button id="sound" aria-pressed="false" aria-label="Turn music on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M17 9a5 5 0 0 1 0 6M19.5 6.5a9 9 0 0 1 0 11"/><path class="off" d="m17 9 5 6m0-6-5 6"/></svg></button>
+<nav id="tabs" aria-label="Friends"></nav>
+
+<style>
+.hero{background:var(--coral);color:var(--dark);border-radius:28px;padding:40px 24px}
+.hero h1{font-size:clamp(48px,13vw,104px);font-weight:800}
+.hero{overflow:hidden}
+.year span{display:inline-block;animation:fly .9s cubic-bezier(.2,1.4,.4,1) both,bubble 1.8s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bubble{0%,45%,100%{transform:none}10%{transform:scale(1.18,.82)}22%{transform:translateY(-.16em) scale(.92,1.12)}34%{transform:scale(1.08,.94)}}
+.hero{position:relative;isolation:isolate}
+.orb{position:absolute;bottom:-70px;border-radius:50%;background:#ffffff66;z-index:-1;animation:rise 6s ease-in infinite}
+@keyframes rise{from{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}to{transform:translateY(-460px) scale(1.1);opacity:0}}
+@keyframes fly{from{opacity:0;transform:translate(-110vw,-60px) rotate(-360deg) scale(2)}}
+.rest{display:inline;animation:appear .6s ease .8s both}
+@keyframes appear{from{opacity:0}}
+.hero p{max-width:40ch;margin:16px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.grid button{border-radius:22px;min-height:140px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;color:var(--dark);font:800 28px/1.1 var(--display);overflow-wrap:anywhere}
+.grid small{font:400 14px var(--body);margin-top:6px}
+.thumb{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:14px;margin-bottom:12px}
+.card .portrait{width:min(100%,280px);aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:20px;margin:0 0 8px}
+nav[hidden]{display:none}
+.gift{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;background:none;color:var(--ink);padding:48px 0 24px;border-radius:24px}
+.gift:disabled{cursor:default;color:var(--ink)}
+.art{position:relative;width:180px;height:170px;animation:wiggle 1.8s ease-in-out infinite}
+.body,.lid{position:absolute;left:10px;width:160px;background:linear-gradient(90deg,transparent 68px,var(--lime) 68px 92px,transparent 92px),var(--pink)}
+.body{bottom:0;height:120px;border-radius:6px 6px 18px 18px}
+.lid{top:14px;left:0;width:180px;height:42px;border-radius:12px;background:linear-gradient(90deg,transparent 78px,var(--lime) 78px 102px,transparent 102px),var(--coral)}
+.lid::before,.lid::after{content:"";position:absolute;bottom:100%;width:40px;height:26px;border:9px solid var(--lime);border-radius:50% 50% 0 50%}
+.lid::before{right:88px}.lid::after{left:88px;border-radius:50% 50% 50% 0}
+.cue{font:800 24px var(--display)}
+@keyframes wiggle{0%,60%,100%{transform:none}68%{transform:rotate(-6deg)}76%{transform:rotate(6deg)}84%{transform:rotate(-4deg) scale(1.05)}}
+.open .art{animation:none}
+.open .lid{animation:lidoff .75s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes lidoff{to{transform:translate(90px,-170px) rotate(50deg);opacity:0}}
+.grid button.burst{animation:burst .8s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes burst{from{transform:translate(var(--x),var(--y)) scale(.1) rotate(-25deg);opacity:0}}
+.card .reveal{animation:reveal .7s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes reveal{from{opacity:0;transform:translateY(36px) scale(.85)}}
+.card .portrait.reveal{animation-name:pop}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-10deg)}}
+.card.special{color:var(--ink);text-align:center}
+.card .gift{padding:8px 0;color:var(--ink)}
+.card .gift[hidden],.inside[hidden]{display:none}
+.inside audio{width:100%;margin-top:6px}
+.renew{display:block;background:var(--lime);color:var(--dark);margin-top:22px;text-decoration:none;border-radius:99px;padding:13px;font-weight:600}
+.note{font-size:14px;opacity:.75}
+.bars{display:flex;gap:6px;margin-bottom:10px}
+.bars i{flex:1;height:5px;border-radius:9px;background:#ffffff33}
+.bars i.on{background:var(--ink)}
+.card{border-radius:28px;min-height:460px;padding:32px 24px;color:var(--dark);display:flex;flex-direction:column;justify-content:center;animation:in .35s ease;overflow-wrap:anywhere}
+@keyframes in{from{transform:translateY(14px);opacity:.3}}
+.card h2{font-size:clamp(40px,10vw,76px);font-weight:800}
+.card h3{font-size:30px;margin-bottom:18px}
+.card p{margin:14px 0 0;white-space:pre-line}
+.big{font-size:21px}
+.card ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.card li{background:#ffffff80;border-radius:16px;padding:14px 16px}
+.card li b{display:block;font-family:var(--display)}
+.card video{display:block;width:100%;max-height:65vh;border-radius:12px;margin-top:10px;background:#000}
+.shots{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:10px}
+.card .shots img{flex:0 0 82%;min-width:0;margin:0;scroll-snap-align:center}
+.card img{max-width:100%;border-radius:12px;margin-top:8px}
+.controls{display:flex;justify-content:space-between;margin-top:12px}
+.controls button{background:var(--ink);color:var(--dark)}
+.controls button:disabled{opacity:.35;cursor:default}
+</style>
+<main id="view"></main>
+</div>
+
+<script>
+/* ===== EDIT YOUR FRIENDS HERE ===== */
+const friends=[
+ {name:"Esther Umoeka",title:"A Moving Woman",photo:"esther.jpg",
+  message:"Hello Esther,\n\nThank you so much for being a part of my 2026.\n\nOne of the reasons I genuinely appreciate you is that you were part of my story this year. We got to make wonderful memories, learn, laugh, serve, and navigate different seasons together.\n\nThank you for standing by my side and serving alongside me in Victory Chapel as Assistant Director. I still remember when this mantle came upon you. The first thing you did was cry! But look at how far we've come since then.\n\nThrough it all, I'm grateful that we got to learn together, grow together, and have those Monday meetings where we somehow always found something to laugh about.\n\nBeyond the responsibilities, I particularly want to appreciate you for the way you held the fort down, especially during the period when my project demands and other pressures were becoming overwhelming. You stepped in, stood by me, and ensured that things kept moving. That meant so much to me, and I honestly do not take it for granted.\n\nI may not have said it enough, but I'm genuinely grateful for your presence, your commitment, and the role you played in making this year memorable.\n\nThank you for being part of my 2026, Esther. Thank you for the service, the laughter, the lessons, and the memories.",
+  memories:[{when:"March",text:"Even on random days, you were either on a meeting by 6am or on the move. Moving woman indeed 😂",video:"esther-keke.mp4",poster:"esther-keke.jpg"},{when:"October",text:"I'm happy that we found ourselves in a community where our mindset got renewed.",photos:["estta-academy-1.jpg","estta-academy-2.jpg","estta-academy-3.jpg"]},{when:"November",text:"The trip that happened in November. Inventory Manager in my city 😂",video:"esther-trip.mp4",poster:"esther-trip.jpg"},{when:"November",text:"Night of Praise & Miracles, Eket. TWE 16th Edition.",photo:"esther-praise.jpg"}],
+  wish:"My prayer is that God rewards your labour, strengthens you, and takes you into a beautiful new season. May 2027 bring you closer to the things He has prepared for you. May you experience growth, fulfilment, and countless reasons to smile.\n\nThank you, Esther."},
+ {name:"Ukan Victory",title:"Babylon",photo:"victory.jpg",
+  message:"Dearest Ukan Victory,\n\nThis year, you've given yourself so many unique names that I honestly don't know where you get them from. One minute, you're Babylon. The next, you're the Lion, and then suddenly, you're the Eagle. I don't even know what name you're going to come up with next year, but I guess we'll find out.\n\nBeyond all these interesting identities, I want to say thank you for being a part of my 2026.\n\nThis year, you've been more than a neighbour. You've been a brother, a friend, and a dependable companion.\n\nI remember when you were away on IT. You were one of the people I would always call to complain about one thing or another, and somehow, you always had a way of giving me a heads-up or helping me figure out how to navigate certain situations.\n\nThank you for the brotherhood. Thank you for the countless mornings you made sure we got out of bed to jog and exercise, all in the name of keeping ourselves fit. Thank you for the partnership, the countless conversations, the laughter, and the many moments we've shared.\n\nThank you, especially, for opening your home to me and making it a place where I can always feel at home whenever I walk in. That's something I genuinely appreciate, and I don't take it for granted.\n\nBeyond everything else, one thing I'm particularly happy about is how much you've grown this year. I've watched you become more intentional about learning, reading so many books, and documenting your thoughts and lessons. That journal of yours is a testament to the work you've put into becoming a better version of yourself.\n\nI esteem you. I admire you, and I acknowledge the effort you're putting into your personal growth. I can't wait to see you rise and occupy the spaces you've been preparing yourself for. I hope that all the knowledge you've acquired translates into meaningful impact and that you become everything you're working towards.\n\nAnd of course, I haven't forgotten the matter of love. I sincerely hope that you find the true love you desire. May this new season bring you someone with whom you can build something beautiful.",
+  memories:[{when:"December",text:"Moments with Ukan Victory.",photo:"victory-purple.jpg",video:"victory-dec.mp4",poster:"victory-dec-poster.jpg"}],
+  wish:"My prayer is that God continually blesses you, strengthens you, orders your steps, and causes you to flourish in every area of your life.\n\nThank you for the brotherhood, the friendship, the conversations, the morning jogs, and for simply being Ukan Victory.\n\nHere's to more memories, more growth, and perhaps a new identity in 2027. 😂\n\nGod bless you, man."},
+ {name:"Ofon Bassey",title:"Divine Project Constructor",photo:"ofon.jpg",
+  message:"Dearest Ofon,\n\nFor you, the words to describe you are endless. I honestly don't think I could ever find enough words to capture the kind of person you have been to me. But if there's one thing I must say, it is THANK YOU for 2026.\n\nThank you for your friendship, the countless conversations we've had, and the many ways you've shown up for me this year.\n\nI remember back in January when I started working on my project. You were almost always in school, working on yours, and somehow, that meant I also had to stay back for longer hours just so I could get things done. I particularly remember how you would always ask me questions about my project. \"How far have you gone?\" \"What have you done so far?\" You kept checking in, and I'm grateful you were part of that journey.\n\nBut there's another memory I hold very dearly.\n\nAfter your dad's funeral, I took ill, and it was a really difficult period for me. Yet, you didn't withdraw or leave me to figure things out on my own. You stepped in as a friend. You made sure my assignments were up to date, ensured I got treatment, and kept reminding me to call my pastor. \"Call Pastor D. Call Pastor D!\" Even though I still didn't make that call, I haven't forgotten those moments.\n\nThose little acts of kindness have been etched into my heart.\n\nOne thing I particularly appreciate about you is your ability to show up without necessarily needing words. You somehow know when to step in, and you do so without making a big deal out of it.\n\nI remember not having a sash for my sign-out. I wasn't even expecting anything, but then you showed up with one. I was genuinely surprised, but somewhere in my heart, I knew it had to be you. It was one of those moments that reminded me of the kind of friend I have in you.\n\nOfon, you've done so many things for me that I honestly cannot begin to put them all into words. But I want you to know that I see them, I appreciate them, and I do not take any of them for granted.\n\nYou are stuck with me forever!\n\nThank you for being a friend, a sister, and someone I know I can count on when the chips are down. Thank you for making friendship look like showing up, paying attention, and being present even when words are not enough.",
+  memories:[{when:"September",text:"Sign-out day.",photos:["ofon-signout-1.jpg","ofon-signout-2.jpg","ofon-signout-3.jpg","ofon-signout-4.jpg"]},{when:"September",text:"Next year, if we get to take pictures, please let there be peace.",photos:["ofon-peace-1.jpg","ofon-peace-2.jpg","ofon-peace-3.jpg","ofon-peace-4.jpg","ofon-peace-5.jpg","ofon-peace-6.jpg","ofon-peace-7.jpg"]},{when:"Picture time",text:"You always have something to say especially when we are taking pictures.",photos:["ofon-pics-1.jpg","ofon-pics-2.jpg","ofon-pics-3.jpg","ofon-pics-4.jpg","ofon-pics-5.jpg"]}],
+  wish:"As we step into another year, my prayer for you is particularly close to my heart. I pray that God heals your heart, gives you peace in the places where you've experienced pain, and restores joy to you in ways you cannot imagine. May 2027 be a year where you experience the goodness of God, find reasons to smile again, and enjoy beautiful things.\n\nYou deserve to experience joy, my dear.\n\nCongratulations, Ofon! Our friendship subscription for 2027 has been automatically renewed. No cancellation option available.\n\nThank you for being you.\n\nGod bless you, my dear."},
+ {name:"Pastor Dee",title:"My Mentor",photo:"pastor-dee.jpg",
+  message:"Hello Pastor Dee,\n\nThank you so much for being a part of my 2026.\n\nMore than anything, I'm grateful for how far God has brought you and for the privilege of being under your leadership and receiving from the wealth of wisdom He has entrusted to you.\n\nThank you for the countless lessons you've shared with us every Sunday, particularly the teachings on leadership. I think about the many Sundays we've had this year and the different things you've taught us. Your words have challenged my thinking, reshaped my understanding of leadership, and changed the way I approach people and responsibilities.\n\nThank you for the 52 Sundays of teaching, instruction, correction, and encouragement. I may not remember every single word, but I know that so much of what you've shared has become part of how I think and how I lead today.\n\nBeyond the teachings, I'm particularly grateful for how intentional you've been about me, especially during periods when I had so much on my plate.\n\nThere were moments when things became overwhelming, and somehow, you would reach out.\n\n\"Otobong, how are you?\"\n\n\"How are you feeling?\"\n\nThose questions meant a lot. Thank you for looking beyond the responsibilities I carried and checking on the person carrying them.\n\nThank you for the push, the corrections, the encouragement, and for constantly challenging me to become better. My understanding of leadership, service, and people has been transformed in many ways through your investment in me.\n\nI'm genuinely grateful, my father.",
+  memories:[{when:"Leadership",text:"Thank you for every opportunity you gave me and every lesson you taught me on leadership.",photos:["dee-fyb-1.jpg","dee-fyb-2.jpg","dee-fyb-3.jpg"]}],
+  wish:"My prayer for you is that God will continually preserve you, strengthen you, and keep you in perfect peace as you continue to fulfil His will. May He renew your strength, increase the grace upon your life, and continually give you fresh wisdom for the assignment ahead.\n\nMay your labour never be in vain, and may you enjoy the fruits of the seeds you've sown in the lives of so many people.\n\nThank you for 2026, Pastor Dee. Thank you for being a father, a teacher, and a blessing.\n\nGod bless you, sir."},
+ {name:"Uko Esther Aniekeme",title:"Business Mogul",photo:"uko-esther.jpg",
+  message:"Dearest Esther,\n\nI've heard it said that little things always make the difference, and with you, it has always been about the little things.\n\nThank you so much for being a part of my 2026.\n\nOne of the things I particularly want to appreciate you for is the countless messages you've sent on the 15th of every month. I remember asking you in December what happened because you hadn't sent your usual check-in message. And your response was, \"I don't want to be the only one trying. They should also check on me.\"\n\nBut beyond that little exchange, I'm writing this from my heart to let you know how much those messages have meant to me.\n\nThose monthly check-ins might seem like something little, but they have made a difference, especially during the middle of 2026 when I was dealing with a lot of fatigue, stress, and pressure. There were days when things felt overwhelming, and those messages reminded me that someone was thinking about me and genuinely cared enough to ask how I was doing.\n\nMost times, it would simply be, \"Otobong, how are you? How are you feeling?\"\n\nAnd somehow, those simple questions meant a lot more than you probably realised.\n\nThank you for being intentional about checking in. Thank you for making room for me in your life and for reminding me, in your own little way, that friendship is also about paying attention.\n\nI'm grateful for the conversations we've shared this year, the laughter, and even the disagreements and fights we've had. I'm particularly grateful that despite those moments, we found ways to work through them and preserve our friendship. I think that's beautiful too. Not a friendship without disagreements, but one where we are willing to understand each other and keep choosing the friendship.\n\nEsther, thank you for being you. Thank you for the little things, because I've come to realise that sometimes, those are the things that matter the most.",
+  memories:[{when:"2026",text:"One of our moments together.",video:"uko-night.mp4",poster:"uko-night.jpg"}],
+  wish:"My prayer for you is that God will continually keep and bless you. May He fill your heart with joy, surround you with peace, and make this new year a beautiful experience for you. May you also find people who will be as intentional about checking on you as you have been with me.\n\nThank you for 2026, my dear.\n\nHere's to more conversations, more check-ins, and hopefully, fewer fights in 2027.\n\nGod bless you, Esther."},
+ {name:"Charity Esin",title:"Your Majesty",photo:"charity.jpg",
+  message:"Dearest Charity,\n\nThank you, thank you for 2026.\n\nI particularly want you to know that you made this year beautiful because of your presence, your warmth, and the beautiful way you receive people. There is something about the way you make people feel welcome and comfortable around you, and I genuinely admire that.\n\nI remember at the beginning of the year when rehearsals for Church Clothes 2.0 were ongoing. You were always complaining! But despite all the complaints, you somehow still found a way to show up for the people who needed you the most.\n\nAnd I think that's one thing I admire about you. Your strength, your courage, and the grace with which you carry yourself.\n\nI also want to appreciate you for December 12, when we attended the Convergence Conference. You probably didn't realise how much that little moment meant to me.\n\nI remember how I was practically everywhere, running around, trying to attend to one thing or another. But you noticed, and at some point, you told me, \"Otobong, sit down. Don't run again. Sit down!\"\n\nAnd you didn't just stop at saying it. You made sure I got a seat and didn't have to spend the rest of the event standing. You practically secured that seat for me.\n\nIt might seem like such a little thing, but it meant a lot. You found a way to look out for me, to make sure I was comfortable, and to ensure I got to enjoy the event too.\n\nAnd honestly, that's what friendship looks like. Sometimes, it's not about the big things. It's about noticing when someone needs help and quietly finding a way to make things easier for them.\n\nThank you so much, Charity. Your presence means a lot, and I genuinely hope you know that.\n\nI don't think people tell you this enough, but I want you to know that you are special. You are an amazing person, and the warmth, kindness, and strength you carry are worth celebrating.",
+  memories:[{when:"March",text:"You made me walk this runway with you during Church Clothes 2.0. I don't know what inspired me back.",video:"charity-runway.mp4",poster:"charity-runway.jpg"}],
+  wish:"My prayer for you as we step into 2027 is that God grants you the desires of your heart. May you experience peace in every area of your life. May He strengthen you, preserve your joy, and surround you with people who will love and show up for you just as beautifully as you do for others.\n\nMay 2027 bring you beautiful opportunities, answered prayers, and countless reasons to smile.\n\nThank you for being part of my 2026, Charity.\n\nI celebrate you, dear. God bless you!"},
+ {name:"Pastor Daniel Owoabasi",title:"My Mentor",photo:"pastor-daniel.jpg",
+  message:"Dearest Pastor Daniel,\n\nThank you so much for 2026.\n\nThank you for the countless lessons, wisdom, and instructions you've shared with us throughout the year. There are several things I could point to, but one particular statement you repeatedly emphasised has stayed with me: \"Nobody owes you anything.\"\n\nSomehow, that simple but profound statement has become a guiding principle for us. It has challenged us to rethink our approach to life, take greater responsibility for our actions, and learn to navigate life without a victim mentality or a sense of entitlement.\n\nI'm particularly grateful for how you've consistently pushed each and every one of us from August through December to become better. Whether in business, personal development, or our spiritual lives, you've challenged us to stretch beyond our comfort zones, take responsibility for our growth, and become more intentional about the people we are becoming.\n\nThank you for the investment, the corrections, the encouragement, and the wisdom. Thank you for refusing to let us remain comfortable with where we are when there is so much more we can become.",
+  memories:[],
+  wish:"My prayer for you, sir, is that God will continually preserve you, strengthen you, and elevate you. May He bless the works of your hands, increase the grace upon your life, and continually give you fresh wisdom for the assignments ahead.\n\nMay your home and family continually experience God's goodness, peace, and preservation. And may the seeds of wisdom and transformation you've sown in the lives of others return to you as testimonies.\n\nThank you for being a blessing to us, Pastor Daniel.\n\nI am grateful, sir.\n\nGod bless you!"},
+ {name:"Promise Akpabio",title:"Apostle",photo:"promise.jpg",
+  message:"Dearest Promise,\n\nIt has been written that as iron sharpens iron, so one friend sharpens another. And in 2026, you were that friend who sharpened me in more ways than you probably realise.\n\nThank you so much for the year 2026. Thank you for the wonderful conversations we've had, the lessons we've shared, and the many moments that have made this friendship worthwhile.\n\nI particularly remember how our conversations would sometimes keep us at the school gate until late, especially after midweek services. We would get talking about one thing, move to another, and before we knew it, it was already time to head home.\n\nThank you for the prayers. I remember those moments when I wasn't feeling fine and had to reach out to let you know. You didn't just offer kind words; you prayed for me. Thank you for standing in the gap for me, especially during moments when I was weak and needed someone to stand with me.\n\nThank you for the conversations about leadership, life, business, and the many other things we've explored together. Thank you for always speaking in faith and for being someone with whom I can share hopes, ideas, and convictions about the future.\n\nAnd you know, each time I ask you, \"How was Canada?\" \"How was Russia?\" it's not because we've run out of things to discuss. I just enjoy those moments of speaking in faith with you and imagining the possibilities of what God can do.\n\nI genuinely believe that 2027 is going to be a very good and BIG year. There are so many things to look forward to, and I am excited about what God has in store.",
+  memories:[],
+  wish:"My prayer for you is that God will continually bless and keep you. May He make His face shine upon you and be gracious to you. May He establish the works of your hands, enlarge your influence, and give you the wisdom and strength to fulfil everything He has placed in your heart.\n\nMay you experience God's goodness in unprecedented ways, and may the things we've spoken about in faith become testimonies we will look back on and laugh about.\n\nThank you for being a friend, a brother, and one of the people God used to sharpen me this year.\n\nHere's to more conversations, more prayers, more growth, and more testimonies in 2027.\n\nGod bless you, Promise!"},
+ {name:"Namidara Ekong",title:"The only one who calls me Mr Brown",photo:"namidara.jpg",
+  message:"Dearest Namidara,\n\nFor you, it has always been about the little things.\n\nI'm writing this to let you know how much I appreciate your presence and, particularly, how much I love your energy and joyful disposition.\n\nI understand that everyone has their own challenges and battles to deal with, but one thing I've come to admire about you is how graciously you carry yourself. No matter what life throws at you, you somehow find a way to show up with a smile and bring positive energy into the spaces you occupy.\n\nI love that about you.\n\nNamidara, I want you to know that you carry so much light and energy into the world, and sometimes, it is in the simplest interactions that this becomes evident.\n\nAll through 2026, it has been the little things with you.\n\n\"Mr. Brown, why are you not happy?\"\n\n\"Mr. Brown, I hope everything is okay.\"\n\n\"Hello, Mr. Brown!\"\n\nSomehow, you've successfully replaced my name, Oto, with Mr. Brown. And honestly, that's one of those little things about you that makes our interactions memorable.\n\nThank you for the laughter, the random check-ins, the smiles, and the positivity you bring to everyone around you. Thank you for being someone who makes the world a little brighter simply by being present.\n\nI hope you never lose that beautiful part of yourself. I hope life never takes away your ability to find joy, spread laughter, and make people feel good about themselves.",
+  memories:[{when:"March",text:"I believe this is the day you got inspired to give me the name MR. BROWN. Since then, you have never stopped calling me that name. Sometimes, it's the little things that makes the difference.",photos:["mrbrown-1.jpg","mrbrown-2.jpg","mrbrown-3.jpg","mrbrown-4.jpg"]},{when:"December",text:"This is to remind you of a commitment to grow taller in 2027.",video:"mrbrown-taller.mp4",poster:"mrbrown-taller.jpg"}],
+  wish:"My prayer for you is that God will continually make His face shine upon you and be gracious to you. May the joy you so freely give to others return to you in countless ways. May you find happiness in your own journey, and may your life continue to be a source of encouragement and light to the people around you.\n\nI pray that 2027 brings bigger opportunities, beautiful experiences, answered prayers, and remarkable testimonies your way.\n\nThank you for being you, Namidara. Thank you for the little things that have made a difference.\n\nKeep shining, Nami.\n\nGod bless you, my gee."},
+ {name:"Gloria Bassey",title:"The CEO that owes me a car",photo:"gloria.jpg",
+  message:"Dearest Gloria,\n\nThank you so much for being a part of my 2026.\n\nIf there was someone who consistently sent me prayers early in the morning, it was you. And one thing I particularly appreciate is how you somehow knew when I needed those prayers the most.\n\nThere were moments when I was weak, when I felt like I was running out of strength, and somehow, your messages would come in.\n\n\"Director, I just want to pray for you.\"\n\nGloria, I don't think you fully understand how much those moments meant to me. I can't forget them. Thank you for consistently remembering me in your prayers, for standing in the gap, and for speaking words of encouragement over my life. I am genuinely grateful.\n\nBeyond the prayers, thank you for the sacrifices you've made this year. Yes, I had the responsibility of leading the choir, but beyond that responsibility, you positioned yourself as a friend and a sister. You showed up, contributed, made sacrifices, and played your part in ways I deeply appreciate.\n\nThank you for all the prayers you've shared with me and the many ways you've supported me throughout 2026. I do not take any of it for granted.\n\nOne other thing I genuinely admire about you is how graciously you handle your business, Handmade by Gb. I love how intentional you are about your craft and how effortlessly you seem to prioritise making sure your clients are satisfied.\n\nBut I also know that behind those beautiful products and satisfied clients are sacrifices that many people don't get to see.\n\nI see you coming for rehearsals, knitting away, trying to meet deadlines, and somehow finding a way to balance everything. I celebrate your commitment, your creativity, and the work you're putting into building your business.\n\nAnd remember, I told you that as CEO, you owe me a car next year. I haven't forgotten, and I hope you haven't either.",
+  memories:[{when:"Your prayers",text:"This and many other prayers you sent to me means a lot.",photo:"gloria-prayer.jpg"}],
+  wish:"My prayer for you is that God will continually bless you and keep you. May He make His face shine upon you and be gracious to you. May He establish the works of your hands, enlarge your business, and bring you into rooms and opportunities that will make all your sacrifices worthwhile.\n\nMay you never lack help, strength, or divine direction. May 2027 be a year of beautiful surprises, answered prayers, and remarkable growth for you.\n\nThank you for being more than a choir member. Thank you for being a friend, a sister, and a blessing.\n\nI celebrate you, Gloria.\n\nCheers to a beautiful 2027. God bless you, my boss!"},
+ {name:"Blessing Nelson",title:"",photo:"blessing.jpg",
+  message:"Dearest Blessing,\n\nYou are always full of joy and full of life. You carry so much energy wherever you go, and there's something beautiful about the way you light up the spaces you find yourself in.\n\nThis year, the Academy brought us into closer proximity, and I'm genuinely grateful for that. I'm grateful that we got to interact more, share moments, and have the opportunity to know each other better.\n\nThank you for the beautiful energy you bring and for being a part of my 2026.",
+  memories:[],
+  wish:"My prayer for you is that God continually blesses you, orders your steps, and brings you into the fullness of everything He has prepared for you. May 2027 be a bigger and more beautiful year, filled with opportunities to pursue your dreams, accomplish your vision, and become all that you desire to be.\n\nMay you never run out of reasons to smile, and may the joy you carry continue to find expression in every area of your life.\n\nHere's to a beautiful 2027, Blessing!\n\nGod bless you, dear. ❤️"}
+];
+/* ================================== */
+
+const colors=["var(--lime)","var(--pink)","var(--sky)","var(--coral)"];
+const el=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const view=document.getElementById("view"),tabs=document.getElementById("tabs");
+const slug=n=>"friend-"+n.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+let current=-1,page=0,opened=false;
+
+function go(i){current=i;page=0;try{history.replaceState(null,"",i<0?"#home":"#"+slug(friends[i].name))}catch(e){}draw()}
+
+function face(f,cls){const i=el("img",null,cls);i.src=f.photo;i.alt="Photo of "+f.name;return i}
+
+const paras=t=>t.split("\n\n").map(x=>el("p",x,t.length<200?"big":""));
+
+/* ===== THE LAST BOX =====
+   VOICE: file name of Oto's voice note. WHATSAPP: Oto's number with country code, digits only. */
+const VOICE="";
+const WHATSAPP="2349030684070";
+
+function lastBox(f){
+ const card=el("div",null,"special"),b=el("button",null,"gift"),art=el("span",null,"art"),inside=el("div",null,"inside");
+ art.append(el("span",null,"body"),el("span",null,"lid"));
+ b.append(art,el("span","Tap for one more thing","cue"));b.setAttribute("aria-label","Open Oto's voice note");
+ inside.hidden=true;
+ inside.append(el("h3","A voice note from Oto"));
+ if(VOICE){const a=el("audio");a.src=VOICE;a.controls=true;a.preload="metadata";a.onplay=()=>setMusic(false);a.onpause=a.onended=()=>{if(wanted)setMusic(true)};inside.append(a)}
+ else inside.append(el("p","The voice note is on its way."));
+ const renew=el("a","Tap to renew friendship","renew");
+ renew.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("I renew my friendship with you Oto, so send your account number to me.");
+ renew.target="_blank";renew.rel="noopener";
+ inside.append(renew);
+ b.onclick=()=>{b.classList.add("open");b.disabled=true;setTimeout(()=>{b.hidden=true;inside.hidden=false},750)};
+ card.append(b,inside);
+ return card;
+}
+
+function cards(f){
+ const a=el("div");if(f.photo)a.append(face(f,"portrait"));a.append(el("p","Your 2026, wrapped"),el("h2",f.name),el("p",f.title,"big"));
+ const b=el("div");b.append(el("h3","A message for you"),...paras(f.message));
+ const c=el("div"),ol=el("ol");c.append(el("h3","Our memories"),ol);
+ f.memories.forEach(m=>{const li=el("li");li.append(el("b",m.when),el("span",m.text));if(m.photo){const img=el("img");img.src=m.photo;img.alt=m.text;li.append(img)}if(m.video){const v=el("video");v.src=m.video;v.poster=m.poster||"";v.controls=true;v.playsInline=true;v.preload="metadata";v.onplay=()=>setMusic(false);v.onpause=v.onended=()=>{if(wanted)setMusic(true)};li.append(v)}if(m.photos){const g=el("div",null,"shots");m.photos.forEach((src,n)=>{const img=el("img");img.src=src;img.alt="Photo "+(n+1)+" from "+m.when;g.append(img)});li.append(g)}ol.append(li)});
+ const d=el("div");d.append(el("h2","Thank you, "+f.name),...paras(f.wish));
+ const e=lastBox(f);
+ return f.memories.length?[a,b,c,d,e]:[a,b,d,e];
+}
+
+function heading(){
+ const h=el("h1"),year=el("span",null,"year");h.setAttribute("aria-label","2026, because of you");
+ [..."2026"].forEach((d,i)=>{const c=el("span",d);c.style.animationDelay=(i*0.15)+"s,"+(1.4+i*0.15)+"s";year.append(c)});
+ h.append(year,el("span",", because of you","rest"));return h;
+}
+
+function giftBox(){
+ const b=el("button",null,"gift");b.setAttribute("aria-label","Open the box to meet my people");
+ const art=el("span",null,"art");art.append(el("span",null,"body"),el("span",null,"lid"));
+ b.append(art,el("span","Tap to open","cue"));
+ b.onclick=()=>{
+  b.classList.add("open");b.disabled=true;
+  setTimeout(()=>{
+   if(current>=0||opened)return;
+   const r=art.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+   opened=true;draw();
+   view.querySelectorAll(".grid button").forEach((t,i)=>{const q=t.getBoundingClientRect();t.style.setProperty("--x",(x-q.left-q.width/2)+"px");t.style.setProperty("--y",(y-q.top-q.height/2)+"px");t.style.animationDelay=(i*0.1)+"s";t.classList.add("burst")});
+  },750);
+ };
+ return b;
+}
+
+function draw(){
+ if(current>=0)opened=true;
+ tabs.hidden=!opened;
+ tabs.replaceChildren(...["Home",...friends.map(f=>f.name)].map((n,i)=>{const b=el("button",n);if(i-1===current)b.setAttribute("aria-current","page");b.onclick=()=>go(i-1);return b}));
+ if(current<0){
+  const hero=el("section",null,"hero");hero.append(heading(),el("p",opened?"A little thank you for the people who made this year. Tap your name.":"A little thank you for the people who made this year. They are all in this box."));
+  if(!opened){view.replaceChildren(hero,giftBox());}
+  const grid=el("div",null,"grid");
+  friends.forEach((f,i)=>{const b=el("button",f.name);b.style.background=colors[i%3];b.append(el("small",f.title));if(f.photo)b.prepend(face(f,"thumb"));b.onclick=()=>go(i);grid.append(b)});
+  for(let i=0;i<12;i++){const o=el("i",null,"orb"),d=14+(i*13)%36;o.setAttribute("aria-hidden","true");o.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(i*8+3)+"%;animation-delay:"+((i*1.7)%6)+"s";hero.append(o)}
+  if(opened)view.replaceChildren(hero,grid);return;
+ }
+ const list=cards(friends[current]);
+ const bars=el("div",null,"bars");list.forEach((_,i)=>bars.append(el("i",null,i<=page?"on":"")));
+ const card=list[page];card.classList.add("card");
+ card.querySelectorAll(":scope > :not(ol), li").forEach((e,i)=>{e.classList.add("reveal");e.style.animationDelay=(0.2+i*0.45)+"s"});card.style.background=card.classList.contains("special")?"#3a2270":colors[(current+page)%4];
+ const ctl=el("div",null,"controls"),prev=el("button","Back"),next=el("button",page===list.length-1?(current===friends.length-1?"Back to home":"Next friend"):page===list.length-2?"One more box":"Next");
+ prev.disabled=page===0;prev.onclick=()=>step(-1);next.onclick=()=>step(1);ctl.append(prev,next);
+ view.replaceChildren(bars,card,ctl);
+}
+
+function step(d){
+ if(current<0)return;
+ const p=page+d;
+ if(p<0)return;
+ if(p>(friends[current].memories.length?4:3)){go(current===friends.length-1?-1:current+1);return}
+ page=p;draw();
+}
+addEventListener("keydown",e=>{if(/VIDEO|AUDIO|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+
+/* Original music made in the browser. To use your own song, set SONG to its file name. */
+const SONG="";
+let ctx,master,timer,beat=0,nextAt=0,playing=false,audio;
+/* Afro-pop style groove: D, B minor, G, A at 104 bpm */
+const chords=[[62,66,69],[59,62,66],[55,59,62],[57,61,64]];
+const riff=[2,null,null,1,null,null,2,null,null,null,1,null,0,null,1,null];
+function note(midi,t,len,vol,type,drop){const o=ctx.createOscillator(),g=ctx.createGain(),f=440*Math.pow(2,(midi-69)/12);o.type=type;o.frequency.setValueAtTime(drop?f*3:f,t);if(drop)o.frequency.exponentialRampToValueAtTime(f,t+0.08);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+len);o.connect(g).connect(master);o.start(t);o.stop(t+len)}
+let noise;
+function shake(t,vol){
+ if(!noise){noise=ctx.createBuffer(1,ctx.sampleRate*0.06,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}
+ const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=noise;f.type="highpass";f.frequency.value=6000;g.gain.value=vol;src.connect(f).connect(g).connect(master);src.start(t);
+}
+function schedule(){
+ while(nextAt<ctx.currentTime+0.3){
+  const c=chords[Math.floor(beat/16)%4],s=beat%16,t=nextAt;
+  if(s%4===0)note(33,t,0.25,0.18,"sine",true);
+  if(s===3||s===7||s===11||s===14)note(c[0]-24,t,0.3,0.14,"sine",true);
+  shake(t,s%4===2?0.09:0.035);
+  if(s===0)c.forEach(n=>note(n,t,2.1,0.025,"triangle"));
+  if(riff[s]!==null){const n=c[riff[s]]+12;note(n,t,0.3,0.07,"sine");note(n+12,t,0.12,0.02,"sine")}
+  nextAt+=60/104/4;beat++;
+ }
+}
+const sb=document.getElementById("sound");
+let wanted=true,queue=Promise.resolve();
+function label(){sb.setAttribute("aria-pressed",playing);sb.setAttribute("aria-label",playing?"Turn music off":"Turn music on")}
+function setMusic(on){
+ queue=queue.then(async()=>{
+  if(on===playing)return;
+  if(SONG){audio=audio||Object.assign(new Audio(SONG),{loop:true});if(on)await audio.play();else audio.pause()}
+  else{
+   if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination)}
+   if(on){await ctx.resume();nextAt=ctx.currentTime+0.05;schedule();timer=setInterval(schedule,100)}else{clearInterval(timer);await ctx.suspend()}
+  }
+  playing=on;label();
+ }).catch(()=>{});
+}
+/* Browsers only allow sound after a tap, so music starts with the visitor's first one. */
+function begin(e){if(e.target.closest&&e.target.closest("#sound,video,audio"))return;removeEventListener("click",begin,true);removeEventListener("keydown",begin,true);if(wanted)setMusic(true)}
+addEventListener("click",begin,true);addEventListener("keydown",begin,true);
+sb.onclick=()=>{wanted=!playing;setMusic(wanted)};
+
+function fromHash(){current=friends.findIndex(f=>"#"+slug(f.name)===location.hash);page=0;draw()}
+addEventListener("hashchange",fromHash);fromHash();
+</script>
+</body>
+</html>
